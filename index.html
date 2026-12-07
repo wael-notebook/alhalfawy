@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>الحلفاوي — منظّم حجوزات الحفلات</title>
+<meta name="description" content="منظّم حجوزات الحفلات والمناسبات: المواعيد، القرّاء، الحساب، والعربون — يعمل بدون إنترنت.">
+<meta name="theme-color" content="#0B1B33">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الحلفاوي">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.6"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/><path d="M12 14.4v2.2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.6"/><path d="M8 10V7.6a4 4 0 0 1 7.6-1.7"/><path d="M12 14.4v2.2"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 3.6c-4.6 0-8.4 3.7-8.4 8.3v2.3M20.4 12a8.4 8.4 0 0 0-4.9-7.6"/><path d="M7.2 11.9a4.8 4.8 0 0 1 9.6 0v3.4a4 4 0 0 1-.5 1.9M12 11.9v4.6"/><path d="M9.4 20.2a9 9 0 0 0 1.4-4.7v-3.6M14.6 19.7c.5-1.3.8-2.7.8-4.2v-3.6M4.4 17.4a11 11 0 0 0 1.3 3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10a2.3 2.3 0 0 0-3.2-3.2l-10 10v3.2Z"/><path d="M14.4 7.2l3.2 3.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 0 0-7.3 13.1L3.5 20.5l4.1-1.1A8.6 8.6 0 1 0 12 3.4Z"/><path d="M9.1 8.6c-.3 0-.6.1-.8.4-.3.3-.8.9-.8 1.9s.7 2 1 2.4c.4.5 1.7 2.3 4 3.1 1.9.7 2.3.5 2.7.5.4 0 1.3-.5 1.5-1.1.2-.6.2-1 .1-1.1l-1.6-.8c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.1-1.3-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4h-.1Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.9a1.5 1.5 0 0 0 .3 1.6l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.5 1.5 0 0 0-1.6-.3 1.5 1.5 0 0 0-.9 1.4v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.6.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.5 1.5 0 0 0 .3-1.6 1.5 1.5 0 0 0-1.4-.9H3a1.9 1.9 0 1 1 0-3.8h.1a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.6l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.5 1.5 0 0 0 1.6.3h.1a1.5 1.5 0 0 0 .9-1.4V3a1.9 1.9 0 1 1 3.8 0v.1a1.5 1.5 0 0 0 .9 1.4 1.5 1.5 0 0 0 1.6-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.5 1.5 0 0 0-.3 1.6v.1a1.5 1.5 0 0 0 1.4.9h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.5 1.5 0 0 0-1.4.9Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.8h6V7M6.5 7l.8 12.2a1 1 0 0 0 1 .95h7.4a1 1 0 0 0 1-.95L17.5 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M4.5 19.5h15"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V5M8 8.5l4-4 4 4M4.5 19.5h15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 7.5 12 4l4 3.5"/><path d="M5 14v5.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 20H3L12 4.5Z"/><path d="M12 10v4.2M12 17.2v.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.9l6.1-.8L12 3.5Z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9.5h9.5a5.5 5.5 0 1 1 0 11H7"/><path d="M7.5 5.5 3.5 9.5l4 4"/></symbol>
+</svg>
+
+<!-- ============ شاشة القفل ============ -->
+<div id="lockScreen" class="lock">
+  <div class="lock-glow" aria-hidden="true"></div>
+  <div class="lock-inner">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F0DCA4"/><stop offset=".5" stop-color="#D2AE5C"/><stop offset="1" stop-color="#A9832C"/>
+          </linearGradient>
+        </defs>
+        <path d="M31 84 V50 C31 36 40 26 50 22 C60 26 69 36 69 50 V84" fill="none" stroke="url(#goldGrad)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M50 39 l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="url(#goldGrad)"/>
+        <path d="M24 84h52" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="app-title">الحلفاوي</h1>
+    <p class="app-sub">منظّم حجوزات الحفلات والمناسبات</p>
+    <div class="rule" aria-hidden="true"><i></i></div>
+
+    <section id="setupPane" class="lock-pane hidden" aria-live="polite">
+      <p class="lock-hint" id="setupHint">اختر رقماً سرياً من 4 أرقام لحماية بياناتك</p>
+      <div class="dots" id="setupDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" data-pad="setup"></div>
+    </section>
+
+    <section id="unlockPane" class="lock-pane hidden" aria-live="polite">
+      <p class="lock-hint" id="unlockHint">أدخل الرقم السري</p>
+      <div class="dots" id="unlockDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" data-pad="unlock"></div>
+      <button id="bioBtn" class="bio-btn hidden" type="button">
+        <svg class="ic"><use href="#i-fingerprint"/></svg><span>فتح بالبصمة</span>
+      </button>
+      <button id="forgotBtn" class="link-btn" type="button">نسيت الرقم السري؟</button>
+    </section>
+
+    <p id="lockMsg" class="lock-msg" role="status"></p>
+  </div>
+</div>
+
+<!-- ============ التطبيق ============ -->
+<div id="appScreen" class="app hidden">
+  <header class="app-header">
+    <div>
+      <p class="hdr-kicker">لوحة الحجوزات</p>
+      <h1 class="hdr-title">الحلفاوي</h1>
+    </div>
+    <button class="icon-btn" id="lockNow" type="button" aria-label="قفل التطبيق">
+      <svg class="ic"><use href="#i-lock"/></svg>
+    </button>
+  </header>
+
+  <main class="app-main">
+    <!-- الرئيسية -->
+    <section class="view" data-view="home">
+      <div class="hero" id="nextCard"></div>
+
+      <div class="stats">
+        <article class="stat"><span class="stat-label">حجوزات قادمة</span><strong id="statUpcoming">0</strong></article>
+        <article class="stat"><span class="stat-label">حجوزات هذا الشهر</span><strong id="statMonth">0</strong></article>
+        <article class="stat gold"><span class="stat-label">متبقي عند العملاء</span><div class="stat-num"><strong id="statDue">0</strong><span class="stat-unit">ج.م</span></div></article>
+      </div>
+
+      <div class="section-head"><h2>المواعيد القادمة</h2><button class="text-btn" data-goto="bookings" type="button">الكل</button></div>
+      <div id="upcomingList" class="list"></div>
+
+      <button class="install-banner hidden" id="installBannerHome" type="button">
+        <svg class="ic"><use href="#i-download"/></svg>
+        <span><b>ثبّت التطبيق على تليفونك</b><small>يفتح من الشاشة الرئيسية ويعمل بدون إنترنت</small></span>
+      </button>
+    </section>
+
+    <!-- الحجوزات -->
+    <section class="view hidden" data-view="bookings">
+      <div class="search-wrap">
+        <svg class="ic search-ic"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الرقم أو القارئ أو المكان" autocomplete="off">
+        <button class="clear-btn hidden" id="clearSearch" type="button" aria-label="مسح البحث"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="chips" id="filterChips">
+        <button class="chip active" data-filter="upcoming" type="button">القادمة</button>
+        <button class="chip" data-filter="all" type="button">الكل</button>
+        <button class="chip" data-filter="past" type="button">السابقة</button>
+        <button class="chip" data-filter="cancelled" type="button">الملغاة</button>
+      </div>
+      <div id="bookingsList" class="list"></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="view hidden" data-view="settings">
+      <div class="card">
+        <h3 class="card-title">الحماية</h3>
+        <button class="row-btn" id="changePinBtn" type="button">
+          <svg class="ic"><use href="#i-lock"/></svg>
+          <span><b>تغيير الرقم السري</b><small>4 أرقام تحمي كل بيانات الحجوزات</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="row-btn" id="bioToggleBtn" type="button">
+          <svg class="ic"><use href="#i-fingerprint"/></svg>
+          <span><b id="bioToggleLabel">تسجيل بصمة التليفون</b><small id="bioToggleHint">فتح سريع بدل كتابة الرقم</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="row-btn" id="lockNowRow" type="button">
+          <svg class="ic"><use href="#i-unlock"/></svg>
+          <span><b>قفل التطبيق الآن</b><small>يقفل تلقائياً عند ترك التطبيق</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">المواعيد</h3>
+        <div class="field-inline">
+          <label for="travelWindow">مسافة الانتقال بين موعدين لنفس القارئ</label>
+          <select id="travelWindow">
+            <option value="120">ساعتان</option>
+            <option value="180">3 ساعات</option>
+            <option value="240">4 ساعات</option>
+            <option value="300">5 ساعات</option>
+            <option value="360">6 ساعات</option>
+          </select>
+        </div>
+        <p class="hint">لو نفس القارئ محجوز في مكان تاني داخل هذه المدة، التطبيق ينبّهك قبل الحفظ.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">النسخ الاحتياطي</h3>
+        <p class="hint">كل البيانات محفوظة على تليفونك فقط. خُد نسخة كل فترة واحتفظ بها.</p>
+        <button class="row-btn" id="exportBtn" type="button">
+          <svg class="ic"><use href="#i-download"/></svg>
+          <span><b>تصدير نسخة احتياطية</b><small id="exportHint">ملف واحد يحتوي كل الحجوزات</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="row-btn" id="importBtn" type="button">
+          <svg class="ic"><use href="#i-upload"/></svg>
+          <span><b>استرجاع من نسخة</b><small>استبدال البيانات الحالية بملف نسخة</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">التطبيق</h3>
+        <button class="row-btn" id="installBtn" type="button">
+          <svg class="ic"><use href="#i-download"/></svg>
+          <span><b>تثبيت على الشاشة الرئيسية</b><small id="installHint">يفتح كتطبيق مستقل</small></span>
+          <svg class="ic chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="about">
+          <b>الحلفاوي</b><span>الإصدار 2.0 · يعمل بدون إنترنت</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="حجز جديد"><svg class="ic"><use href="#i-plus"/></svg></button>
+
+  <nav class="tabbar" aria-label="التنقل">
+    <button class="tab active" data-tab="home" type="button"><svg class="ic"><use href="#i-home"/></svg><span>الرئيسية</span></button>
+    <button class="tab" data-tab="bookings" type="button"><svg class="ic"><use href="#i-list"/></svg><span>الحجوزات</span></button>
+    <button class="tab" data-tab="settings" type="button"><svg class="ic"><use href="#i-gear"/></svg><span>الإعدادات</span></button>
+  </nav>
+</div>
+
+<!-- ============ صفحة الحجز ============ -->
+<div id="formPage" class="page hidden">
+  <header class="page-header">
+    <button class="icon-btn ghost" id="formBack" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-back"/></svg></button>
+    <h2 id="formTitle">حجز جديد</h2>
+    <button class="save-btn" id="formSave" type="button">حفظ</button>
+  </header>
+  <div class="page-body">
+    <form id="bookingForm" novalidate>
+      <input type="hidden" name="id">
+      <div class="form-card">
+        <h3 class="form-section"><svg class="ic"><use href="#i-user"/></svg> صاحب المناسبة</h3>
+        <label class="field"><span>الاسم</span><input name="client" required placeholder="الاسم بالكامل" autocomplete="name"></label>
+        <label class="field"><span>رقم الهاتف</span><input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+        <label class="field"><span>نوع المناسبة</span>
+          <select name="eventType">
+            <option>ليلة قرآنية</option><option>عقد قران</option><option>فرح</option>
+            <option>عزاء</option><option>حفل ديني</option><option>مناسبة أخرى</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <h3 class="form-section"><svg class="ic"><use href="#i-mic"/></svg> القارئ والموعد</h3>
+        <label class="field"><span>اسم الشيخ / القارئ</span><input name="reader" required placeholder="اسم القارئ" list="readerList"><datalist id="readerList"></datalist></label>
+        <label class="field"><span>رقم القارئ (للإرسال له)</span><input name="readerPhone" inputmode="tel" placeholder="اختياري"></label>
+        <div class="field-row">
+          <label class="field"><span>التاريخ</span><input name="date" type="date" required></label>
+          <label class="field"><span>الساعة</span><input name="time" type="time" required></label>
+        </div>
+        <label class="field"><span>المحافظة / المركز / القرية</span><input name="location" required placeholder="مثال: قنا - أبو تشت - ..."></label>
+        <label class="field"><span>العنوان بالتفصيل</span><input name="address" placeholder="اسم القاعة أو المكان"></label>
+        <div id="conflictBox" class="warn-box hidden"></div>
+      </div>
+
+      <div class="form-card">
+        <h3 class="form-section"><svg class="ic"><use href="#i-money"/></svg> الحساب</h3>
+        <div class="field-row">
+          <label class="field"><span>قيمة الاتفاق</span><input name="total" type="number" min="0" step="50" inputmode="numeric" placeholder="0"><i class="suffix">ج.م</i></label>
+          <label class="field"><span>العربون المدفوع</span><input name="deposit" type="number" min="0" step="50" inputmode="numeric" placeholder="0"><i class="suffix">ج.م</i></label>
+        </div>
+        <div class="remaining-line"><span>المتبقي</span><b id="formRemaining">0 ج.م</b></div>
+      </div>
+
+      <div class="form-card">
+        <h3 class="form-section"><svg class="ic"><use href="#i-list"/></svg> ملاحظات</h3>
+        <label class="field"><textarea name="notes" rows="3" placeholder="أي تفاصيل إضافية"></textarea></label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">حفظ الحجز</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ طبقة النوافذ ============ -->
+<div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
