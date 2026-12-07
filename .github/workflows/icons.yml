@@ -1,0 +1,94 @@
+name: make-icons
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - name: Draw icons
+        run: |
+          python3 - <<'PY'
+          import math
+          from PIL import Image, ImageDraw, ImageFilter
+          S = 1024
+          def lerp(a,b,t): return tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))
+          def bg(size, rounded, rr=0.22):
+              top=(21,44,72); mid=(11,27,51); bot=(6,15,29)
+              img=Image.new("RGB",(size,size),mid); d=ImageDraw.Draw(img)
+              for y in range(size):
+                  t=y/size
+                  d.line([(0,y),(size,y)], fill=lerp(top,mid,t/0.55) if t<0.55 else lerp(mid,bot,(t-0.55)/0.45))
+              glow=Image.new("L",(size,size),0)
+              ImageDraw.Draw(glow).ellipse([-size*0.15,-size*0.55,size*1.15,size*0.45], fill=46)
+              glow=glow.filter(ImageFilter.GaussianBlur(size*0.12))
+              img=Image.composite(Image.new("RGB",(size,size),(201,162,39)), img, glow.point(lambda v:int(v*0.5)))
+              if rounded:
+                  m=Image.new("L",(size,size),0)
+                  ImageDraw.Draw(m).rounded_rectangle([0,0,size-1,size-1], radius=int(size*rr), fill=255)
+                  out=Image.new("RGBA",(size,size),(0,0,0,0)); out.paste(img,(0,0),m); return out
+              return img.convert("RGBA")
+          def gold(size):
+              a=(244,226,176); b=(212,176,94); c=(163,125,40)
+              img=Image.new("RGB",(size,size)); d=ImageDraw.Draw(img)
+              for i in range(size*2):
+                  t=i/(size*2-1)
+                  d.line([(i,0),(i-size,size)], fill=lerp(a,b,t/0.5) if t<0.5 else lerp(b,c,(t-0.5)/0.5))
+              return img
+          def bez(p0,p1,p2,p3,n=80):
+              o=[]
+              for i in range(n+1):
+                  t=i/n; mt=1-t
+                  o.append((mt**3*p0[0]+3*mt*mt*t*p1[0]+3*mt*t*t*p2[0]+t**3*p3[0],
+                            mt**3*p0[1]+3*mt*mt*t*p1[1]+3*mt*t*t*p2[1]+t**3*p3[1]))
+              return o
+          def arch(cx,yb,hw,ym,h):
+              l=[(cx-hw,yb),(cx-hw,ym)]+bez((cx-hw,ym),(cx-hw,ym-h*0.70),(cx-hw*0.34,ym-h*0.93),(cx,ym-h))
+              r=bez((cx,ym-h),(cx+hw*0.34,ym-h*0.93),(cx+hw,ym-h*0.70),(cx+hw,ym))+[(cx+hw,yb)]
+              return l+r
+          def star(cx,cy,R,r,p=8):
+              pts=[]
+              for i in range(p*2):
+                  a=-math.pi/2+i*math.pi/p
+                  rad=R if i%2==0 else r
+                  pts.append((cx+rad*math.cos(a), cy+rad*math.sin(a)))
+              return pts
+          def build(size, scale=1.0, rounded=True, frame=True):
+              img=bg(size,rounded)
+              cx=size/2; u=size*scale
+              hw=u*0.200; yb=size/2+u*0.285; ym=size/2-u*0.020; h=hw*1.28
+              th=max(2,int(u*0.043))
+              m=Image.new("L",(size,size),0); md=ImageDraw.Draw(m)
+              md.line(arch(cx,yb,hw,ym,h), fill=255, width=th, joint="curve")
+              md.line([(cx-hw*1.42,yb),(cx+hw*1.42,yb)], fill=255, width=max(2,int(th*0.95)))
+              md.polygon(star(cx, ym-h*0.44, u*0.098, u*0.038), fill=255)
+              g=gold(size)
+              gl=Image.new("RGBA",(size,size),(0,0,0,0))
+              gl.paste(Image.new("RGB",(size,size),(201,162,39)),(0,0),m.filter(ImageFilter.GaussianBlur(size*0.014)).point(lambda v:int(v*0.5)))
+              img=Image.alpha_composite(img,gl)
+              lay=Image.new("RGBA",(size,size),(0,0,0,0)); lay.paste(g,(0,0),m)
+              img=Image.alpha_composite(img,lay)
+              if frame:
+                  ins=int(size*0.055); f=Image.new("RGBA",(size,size),(0,0,0,0))
+                  ImageDraw.Draw(f).rounded_rectangle([ins,ins,size-1-ins,size-1-ins], radius=int(size*0.17), outline=(201,162,39,80), width=max(2,int(size*0.0055)))
+                  img=Image.alpha_composite(img,f)
+              return img
+          def save(img,size,path):
+              img.resize((size,size),Image.LANCZOS).save(path,optimize=True); print("wrote",path)
+          anyi=build(S)
+          save(anyi,512,"icon-512.png"); save(anyi,192,"icon-192.png")
+          save(build(S,0.72,False,False),512,"icon-maskable-512.png")
+          save(build(S,0.80,False,False),180,"apple-touch-icon.png")
+          PY
+      - name: Commit icons
+        run: |
+          git config user.name "alhalfawy-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png
+          git diff --staged --quiet || git commit -m "Generate app icons"
+          git push
